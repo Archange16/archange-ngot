@@ -29,7 +29,7 @@ const interests: InterestCategory[] = [
 
 export default function Interests() {
   return (
-    <section id="interests" className="py-20 bg-gradient-to-br from-slate-50 to-blue-50">
+    <section id="interests" className="py-20 bg-gradient-to-br from-slate-50 to-blue-50 dark:from-slate-900 dark:to-slate-800">
       <div className="container mx-auto px-4">
         <motion.div
           initial={{ opacity: 0, y: 30 }}
@@ -38,7 +38,7 @@ export default function Interests() {
           transition={{ duration: 0.6 }}
           className="text-center mb-16"
         >
-          <h2 className="text-4xl md:text-5xl font-bold text-slate-900 mb-4">
+          <h2 className="text-4xl md:text-5xl font-bold text-slate-900 dark:text-slate-100 mb-4">
             Centres d'intérêt
           </h2>
           <div className="w-24 h-1 bg-gradient-to-r from-blue-600 to-cyan-500 mx-auto"></div>
@@ -52,14 +52,14 @@ export default function Interests() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.6, delay: index * 0.1 }}
-              className="bg-white rounded-lg p-6 shadow-lg hover:shadow-xl transition-shadow text-center"
+              className="bg-slate-50 dark:bg-slate-800 rounded-lg p-6 shadow-lg hover:shadow-xl transition-shadow text-center"
             >
               <div className="flex justify-center mb-4">
                 <div className="bg-blue-600 p-4 rounded-full text-white">
                   {interest.icon}
                 </div>
               </div>
-              <h3 className="text-xl font-bold text-slate-900 mb-4">
+              <h3 className="text-xl font-bold text-slate-900 dark:text-slate-100 mb-4">
                 {interest.title}
               </h3>
               <div className="flex flex-wrap justify-center gap-2">

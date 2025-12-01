@@ -21,6 +21,62 @@ export default function Contact() {
         </motion.div>
 
         <div className="max-w-4xl mx-auto">
+          {/* Contact Form */}
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6 }}
+            className="mb-12 bg-white/10 backdrop-blur-md rounded-xl p-8 border border-white/20"
+          >
+            <h3 className="text-2xl font-bold mb-6 text-center">Envoyez-moi un message</h3>
+            <form className="space-y-4" onSubmit={(e) => {
+              e.preventDefault();
+              const form = e.target as HTMLFormElement;
+              const formData = new FormData(form);
+              const email = formData.get('email') as string;
+              const subject = formData.get('subject') as string;
+              const message = formData.get('message') as string;
+              window.location.href = `mailto:asathoud16@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(`Email: ${email}\n\n${message}`)}`;
+            }}>
+              <div>
+                <input
+                  type="email"
+                  name="email"
+                  placeholder="Votre email"
+                  required
+                  className="w-full px-4 py-3 rounded-lg bg-white/10 border border-white/30 text-white placeholder-white/60 focus:outline-none focus:ring-2 focus:ring-cyan-400"
+                />
+              </div>
+              <div>
+                <input
+                  type="text"
+                  name="subject"
+                  placeholder="Sujet"
+                  required
+                  className="w-full px-4 py-3 rounded-lg bg-white/10 border border-white/30 text-white placeholder-white/60 focus:outline-none focus:ring-2 focus:ring-cyan-400"
+                />
+              </div>
+              <div>
+                <textarea
+                  name="message"
+                  placeholder="Votre message"
+                  rows={5}
+                  required
+                  className="w-full px-4 py-3 rounded-lg bg-white/10 border border-white/30 text-white placeholder-white/60 focus:outline-none focus:ring-2 focus:ring-cyan-400 resize-none"
+                ></textarea>
+              </div>
+              <motion.button
+                type="submit"
+                whileHover={{ scale: 1.05 }}
+                whileTap={{ scale: 0.95 }}
+                className="w-full px-8 py-4 bg-gradient-to-r from-blue-600 to-cyan-600 text-white font-semibold rounded-lg shadow-lg hover:shadow-xl transition-all duration-300"
+              >
+                Envoyer le message
+              </motion.button>
+            </form>
+          </motion.div>
+
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}

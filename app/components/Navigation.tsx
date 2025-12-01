@@ -3,14 +3,15 @@
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Menu, X } from 'lucide-react';
+import Image from 'next/image';
+import ThemeToggle from './ThemeToggle';
 
 const navItems = [
   { name: 'Accueil', href: '#home' },
-  { name: 'À propos', href: '#about' },
-  { name: 'Expériences', href: '#experience' },
-  { name: 'Compétences', href: '#skills' },
+  { name: 'Services', href: '#services' },
   { name: 'Réalisations', href: '#realisations' },
-  { name: 'Formations', href: '#education' },
+  { name: 'Compétences', href: '#skills' },
+  { name: 'Certifications', href: '#certifications' },
   { name: 'Contact', href: '#contact' },
 ];
 
@@ -32,7 +33,7 @@ export default function Navigation() {
 
   // Utiliser mounted pour éviter les problèmes d'hydratation
   const navClassName = mounted && isScrolled
-    ? 'bg-white/95 backdrop-blur-md shadow-lg'
+    ? 'bg-slate-50/95 dark:bg-slate-900/95 backdrop-blur-md shadow-lg'
     : 'bg-transparent';
 
   return (
@@ -47,11 +48,19 @@ export default function Navigation() {
         <div className="flex items-center justify-between h-16 md:h-20">
           <motion.a
             href="#home"
-            className="text-xl md:text-2xl font-bold bg-gradient-to-r from-blue-600 to-cyan-500 bg-clip-text text-transparent"
+            className="flex items-center"
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.95 }}
           >
-            V. A. SATHOUD NGOT
+            <div className="relative w-24 h-24 md:w-36 md:h-36">
+              <Image
+                src="/logo.jpg"
+                alt="Logo"
+                fill
+                className="object-contain rounded-full"
+                priority
+              />
+            </div>
           </motion.a>
 
           {/* Desktop Menu */}
@@ -62,7 +71,7 @@ export default function Navigation() {
                 href={item.href}
                 className={`text-sm font-medium transition-colors ${
                   mounted && isScrolled
-                    ? 'text-slate-900 hover:text-blue-600'
+                    ? 'text-slate-900 dark:text-slate-100 hover:text-blue-600 dark:hover:text-cyan-400'
                     : 'text-white hover:text-cyan-300'
                 }`}
                 whileHover={{ y: -2 }}
@@ -71,21 +80,25 @@ export default function Navigation() {
                 {item.name}
               </motion.a>
             ))}
+            <ThemeToggle />
           </div>
 
-          {/* Mobile Menu Button */}
-          <button
-            className={`md:hidden p-2 ${
-              mounted && isScrolled ? 'text-slate-900' : 'text-white'
-            }`}
-            onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-          >
-            {isMobileMenuOpen ? (
-              <X className="w-6 h-6" />
-            ) : (
-              <Menu className="w-6 h-6" />
-            )}
-          </button>
+          {/* Mobile Menu - Theme Toggle and Menu Button */}
+          <div className="md:hidden flex items-center gap-2">
+            <ThemeToggle />
+            <button
+              className={`p-2 ${
+                mounted && isScrolled ? 'text-slate-900 dark:text-slate-100' : 'text-white'
+              }`}
+              onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+            >
+              {isMobileMenuOpen ? (
+                <X className="w-6 h-6" />
+              ) : (
+                <Menu className="w-6 h-6" />
+              )}
+            </button>
+          </div>
         </div>
       </div>
 
@@ -96,14 +109,14 @@ export default function Navigation() {
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
-            className="md:hidden bg-white border-t border-gray-200"
+            className="md:hidden bg-slate-50 dark:bg-slate-900 border-t border-gray-200 dark:border-slate-700"
           >
             <div className="container mx-auto px-4 py-4 space-y-2">
               {navItems.map((item) => (
                 <a
                   key={item.name}
                   href={item.href}
-                  className="block py-2 text-slate-900 font-medium hover:text-blue-600 transition-colors"
+                  className="block py-2 text-slate-900 dark:text-slate-100 font-medium hover:text-blue-600 dark:hover:text-cyan-400 transition-colors"
                   onClick={() => setIsMobileMenuOpen(false)}
                 >
                   {item.name}

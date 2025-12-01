@@ -66,7 +66,7 @@ export default function Realisations() {
   };
 
   return (
-    <section id="realisations" className="py-20 bg-white">
+    <section id="realisations" className="py-20 bg-slate-50 dark:bg-slate-900">
       <div className="container mx-auto px-4">
         <motion.div
           initial={{ opacity: 0, y: 30 }}
@@ -75,11 +75,11 @@ export default function Realisations() {
           transition={{ duration: 0.6 }}
           className="text-center mb-16"
         >
-          <h2 className="text-4xl md:text-5xl font-bold text-slate-900 mb-4">
+          <h2 className="text-4xl md:text-5xl font-bold text-slate-900 dark:text-slate-100 mb-4">
             Réalisations
           </h2>
           <div className="w-24 h-1 bg-gradient-to-r from-blue-600 to-cyan-500 mx-auto mb-4"></div>
-          <p className="text-lg text-gray-600 max-w-2xl mx-auto">
+          <p className="text-lg text-gray-600 dark:text-gray-300 max-w-2xl mx-auto">
             Découvrez mes projets de développement web et d'automatisation qui ont permis d'optimiser les processus et d'améliorer la productivité
           </p>
         </motion.div>
@@ -95,7 +95,7 @@ export default function Realisations() {
             <motion.div
               key={index}
               variants={itemVariants}
-              className="group relative bg-gradient-to-br from-slate-50 to-blue-50 rounded-xl p-8 shadow-lg hover:shadow-2xl transition-all duration-300 border border-slate-200 hover:border-blue-400 overflow-hidden"
+              className="group relative bg-gradient-to-br from-slate-50 to-blue-50 dark:from-slate-800 dark:to-slate-700 rounded-xl p-8 shadow-lg hover:shadow-2xl transition-all duration-300 border border-slate-200 dark:border-slate-600 hover:border-blue-400 dark:hover:border-cyan-500 overflow-hidden"
             >
               {/* Background decoration */}
               <div className="absolute top-0 right-0 w-32 h-32 bg-gradient-to-br from-blue-400/20 to-cyan-400/20 rounded-bl-full opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
@@ -123,10 +123,10 @@ export default function Realisations() {
                   )}
                 </div>
 
-                <h3 className="text-2xl font-bold text-slate-900 mb-3">
+                <h3 className="text-2xl font-bold text-slate-900 dark:text-slate-100 mb-3">
                   {project.title}
                 </h3>
-                <p className="text-gray-700 mb-6 leading-relaxed">
+                <p className="text-gray-700 dark:text-gray-300 mb-6 leading-relaxed">
                   {project.description}
                 </p>
 
@@ -171,53 +171,53 @@ export default function Realisations() {
           transition={{ duration: 0.6, delay: 0.4 }}
           className="mt-16 grid grid-cols-2 md:grid-cols-4 gap-6 max-w-4xl mx-auto"
         >
-          <div className="text-center p-6 bg-gradient-to-br from-blue-50 to-cyan-50 rounded-lg">
+          <div className="text-center p-6 bg-gradient-to-br from-blue-50 to-cyan-50 dark:from-blue-900/20 dark:to-cyan-900/20 rounded-lg">
             <motion.div
               initial={{ scale: 0 }}
               whileInView={{ scale: 1 }}
               viewport={{ once: true }}
               transition={{ delay: 0.5, type: 'spring' }}
-              className="text-4xl font-bold text-blue-600 mb-2"
+              className="text-4xl font-bold text-blue-600 dark:text-blue-400 mb-2"
             >
-              +
+              30+
             </motion.div>
-            <p className="text-gray-700 font-semibold">Sites Web</p>
+            <p className="text-gray-700 dark:text-gray-300 font-semibold">Sites Web livrés</p>
           </div>
-          <div className="text-center p-6 bg-gradient-to-br from-cyan-50 to-blue-50 rounded-lg">
+          <div className="text-center p-6 bg-gradient-to-br from-cyan-50 to-blue-50 dark:from-cyan-900/20 dark:to-blue-900/20 rounded-lg">
             <motion.div
               initial={{ scale: 0 }}
               whileInView={{ scale: 1 }}
               viewport={{ once: true }}
               transition={{ delay: 0.6, type: 'spring' }}
-              className="text-4xl font-bold text-cyan-600 mb-2"
+              className="text-4xl font-bold text-cyan-600 dark:text-cyan-400 mb-2"
             >
-              +
+              25+
             </motion.div>
-            <p className="text-gray-700 font-semibold">Automatisations</p>
+            <p className="text-gray-700 dark:text-gray-300 font-semibold">Automatisations</p>
           </div>
-          <div className="text-center p-6 bg-gradient-to-br from-blue-50 to-cyan-50 rounded-lg">
+          <div className="text-center p-6 bg-gradient-to-br from-blue-50 to-cyan-50 dark:from-blue-900/20 dark:to-cyan-900/20 rounded-lg">
             <motion.div
               initial={{ scale: 0 }}
               whileInView={{ scale: 1 }}
               viewport={{ once: true }}
               transition={{ delay: 0.7, type: 'spring' }}
-              className="text-4xl font-bold text-blue-600 mb-2"
+              className="text-4xl font-bold text-blue-600 dark:text-blue-400 mb-2"
             >
-              100%
+              80%
             </motion.div>
-            <p className="text-gray-700 font-semibold">Satisfaction</p>
+            <p className="text-gray-700 dark:text-gray-300 font-semibold">Gain de temps moyen</p>
           </div>
-          <div className="text-center p-6 bg-gradient-to-br from-cyan-50 to-blue-50 rounded-lg">
+          <div className="text-center p-6 bg-gradient-to-br from-cyan-50 to-blue-50 dark:from-cyan-900/20 dark:to-blue-900/20 rounded-lg">
             <motion.div
               initial={{ scale: 0 }}
               whileInView={{ scale: 1 }}
               viewport={{ once: true }}
               transition={{ delay: 0.8, type: 'spring' }}
-              className="text-4xl font-bold text-cyan-600 mb-2"
+              className="text-4xl font-bold text-cyan-600 dark:text-cyan-400 mb-2"
             >
-              +
+              100%
             </motion.div>
-            <p className="text-gray-700 font-semibold">Clients</p>
+            <p className="text-gray-700 dark:text-gray-300 font-semibold">Clients satisfaits</p>
           </div>
         </motion.div>
       </div>

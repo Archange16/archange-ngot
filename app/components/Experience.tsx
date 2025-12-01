@@ -122,7 +122,7 @@ const experiences: Experience[] = [
 
 export default function Experience() {
   return (
-    <section id="experience" className="py-20 bg-white">
+    <section id="experience" className="py-20 bg-slate-50 dark:bg-slate-900">
       <div className="container mx-auto px-4">
         <motion.div
           initial={{ opacity: 0, y: 30 }}
@@ -131,7 +131,7 @@ export default function Experience() {
           transition={{ duration: 0.6 }}
           className="text-center mb-16"
         >
-          <h2 className="text-4xl md:text-5xl font-bold text-slate-900 mb-4">
+          <h2 className="text-4xl md:text-5xl font-bold text-slate-900 dark:text-slate-100 mb-4">
             Expériences Professionnelles
           </h2>
           <div className="w-24 h-1 bg-gradient-to-r from-blue-600 to-cyan-500 mx-auto"></div>
@@ -154,10 +154,10 @@ export default function Experience() {
                 {/* Timeline dot */}
                 <div className="absolute left-6 top-2 w-4 h-4 bg-blue-600 rounded-full border-4 border-white shadow-lg"></div>
 
-                <div className="bg-slate-50 rounded-lg p-6 shadow-lg hover:shadow-xl transition-shadow border-l-4 border-blue-600">
+                <div className="bg-slate-50 dark:bg-slate-800 rounded-lg p-6 shadow-lg hover:shadow-xl transition-shadow border-l-4 border-blue-600 dark:border-cyan-500">
                   <div className="flex flex-wrap items-start justify-between mb-4">
                     <div>
-                      <h3 className="text-2xl font-bold text-slate-900 mb-1">
+                      <h3 className="text-2xl font-bold text-slate-900 dark:text-slate-100 mb-1">
                         {exp.position}
                       </h3>
                       <div className="flex items-center gap-2 text-blue-600 font-semibold mb-2">
@@ -168,7 +168,7 @@ export default function Experience() {
                     </div>
                   </div>
 
-                  <div className="flex flex-wrap items-center gap-4 text-gray-600 mb-4">
+                    <div className="flex flex-wrap items-center gap-4 text-gray-600 dark:text-gray-300 mb-4">
                     <div className="flex items-center gap-2">
                       <Calendar className="w-4 h-4" />
                       <span>{exp.period}</span>
@@ -179,7 +179,7 @@ export default function Experience() {
                     </div>
                   </div>
 
-                  <ul className="list-disc list-inside space-y-2 text-gray-700 mb-4">
+                  <ul className="list-disc list-inside space-y-2 text-gray-700 dark:text-gray-300 mb-4">
                     {exp.description.map((desc, i) => (
                       <li key={i} className="text-base leading-relaxed">
                         {desc}

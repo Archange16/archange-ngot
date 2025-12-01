@@ -16,7 +16,7 @@ const languages: Language[] = [
 
 export default function Languages() {
   return (
-    <section id="languages" className="py-20 bg-white">
+    <section id="languages" className="py-20 bg-slate-50 dark:bg-slate-900">
       <div className="container mx-auto px-4">
         <motion.div
           initial={{ opacity: 0, y: 30 }}
@@ -25,7 +25,7 @@ export default function Languages() {
           transition={{ duration: 0.6 }}
           className="text-center mb-16"
         >
-          <h2 className="text-4xl md:text-5xl font-bold text-slate-900 mb-4">
+          <h2 className="text-4xl md:text-5xl font-bold text-slate-900 dark:text-slate-100 mb-4">
             Langues
           </h2>
           <div className="w-24 h-1 bg-gradient-to-r from-blue-600 to-cyan-500 mx-auto"></div>
@@ -44,11 +44,11 @@ export default function Languages() {
               <div className="flex items-center justify-between mb-2">
                 <div className="flex items-center gap-3">
                   <LanguagesIcon className="w-5 h-5 text-blue-600" />
-                  <span className="text-xl font-semibold text-slate-900">
+                  <span className="text-xl font-semibold text-slate-900 dark:text-slate-100">
                     {lang.name}
                   </span>
                 </div>
-                <span className="text-gray-600 font-medium">{lang.level}</span>
+                <span className="text-gray-600 dark:text-gray-300 font-medium">{lang.level}</span>
               </div>
               <div className="w-full bg-gray-200 rounded-full h-3 overflow-hidden">
                 <motion.div

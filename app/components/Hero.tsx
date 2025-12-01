@@ -55,9 +55,9 @@ export default function Hero() {
               <div className="relative w-48 h-48 md:w-64 md:h-64 rounded-full overflow-hidden border-4 border-white/20 shadow-2xl ring-4 ring-blue-500/30">
                 <div className="w-full h-full bg-gradient-to-br from-blue-600 to-cyan-600 flex items-center justify-center text-white text-4xl md:text-5xl font-bold relative">
                   <img
-                    src="/profile.jpg"
+                    src="/asset/img/image-profile.jpg"
                     alt="Virguenol Archange SATHOUD NGOT"
-                    className="w-full h-full object-cover absolute inset-0"
+                    className="w-full h-full object-cover object-top absolute inset-0"
                     onError={(e) => {
                       e.currentTarget.style.display = 'none';
                     }}
@@ -98,14 +98,48 @@ export default function Hero() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.6, duration: 0.8 }}
-            className="text-xl md:text-2xl mb-8 text-gray-300"
+            className="text-xl md:text-2xl mb-4 text-gray-300"
           >
             Responsable de projet informatique & automatisation
           </motion.p>
+          <motion.p
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.7, duration: 0.8 }}
+            className="text-lg md:text-xl mb-8 text-blue-200 max-w-2xl mx-auto"
+          >
+            Je transforme vos idées en solutions digitales performantes et automatisées pour booster votre productivité
+          </motion.p>
+          
+          {/* CTA Buttons */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.8, duration: 0.8 }}
+            className="flex flex-wrap justify-center gap-4 mb-8"
+          >
+            <motion.a
+              href="#contact"
+              whileHover={{ scale: 1.05 }}
+              whileTap={{ scale: 0.95 }}
+              className="px-8 py-4 bg-gradient-to-r from-blue-600 to-cyan-600 text-white font-semibold rounded-lg shadow-lg hover:shadow-xl transition-all duration-300 text-lg"
+            >
+              Demander un devis gratuit
+            </motion.a>
+            <motion.a
+              href="#realisations"
+              whileHover={{ scale: 1.05 }}
+              whileTap={{ scale: 0.95 }}
+              className="px-8 py-4 bg-white/10 backdrop-blur-md text-white font-semibold rounded-lg border-2 border-white/30 hover:bg-white/20 transition-all duration-300 text-lg"
+            >
+              Voir mes réalisations
+            </motion.a>
+          </motion.div>
+
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.9, duration: 0.8 }}
             className="flex flex-wrap justify-center gap-6 text-lg"
           >
             <a

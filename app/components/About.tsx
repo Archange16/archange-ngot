@@ -26,7 +26,7 @@ export default function About() {
   };
 
   return (
-    <section id="about" className="py-20 bg-slate-50">
+    <section id="about" className="py-20 bg-slate-50 dark:bg-slate-900">
       <div className="container mx-auto px-4">
         <motion.div
           initial={{ opacity: 0, y: 30 }}
@@ -35,7 +35,7 @@ export default function About() {
           transition={{ duration: 0.6 }}
           className="text-center mb-16"
         >
-          <h2 className="text-4xl md:text-5xl font-bold text-slate-900 mb-4">
+          <h2 className="text-4xl md:text-5xl font-bold text-slate-900 dark:text-slate-100 mb-4">
             À propos de moi
           </h2>
           <div className="w-24 h-1 bg-gradient-to-r from-blue-600 to-cyan-500 mx-auto"></div>
@@ -50,7 +50,7 @@ export default function About() {
         >
           <motion.p
             variants={itemVariants}
-            className="text-lg md:text-xl text-gray-700 leading-relaxed mb-8 text-center"
+            className="text-lg md:text-xl text-gray-700 dark:text-gray-300 leading-relaxed mb-8 text-center"
           >
             Développeur passionné, expert en solutions backend et frontend, je transforme des idées
             innovantes en applications performantes grâce à mes compétences en .NET, Java, React et
@@ -60,7 +60,7 @@ export default function About() {
           <div className="grid md:grid-cols-3 gap-6 mt-12">
             <motion.div
               variants={itemVariants}
-              className="bg-white p-6 rounded-lg shadow-lg hover:shadow-xl transition-shadow border-l-4 border-blue-600"
+              className="bg-slate-50 dark:bg-slate-800 p-6 rounded-lg shadow-lg hover:shadow-xl transition-shadow border-l-4 border-blue-600 dark:border-cyan-500"
             >
               <Code className="w-12 h-12 text-blue-600 mb-4" />
               <h3 className="text-xl font-semibold text-slate-900 mb-2">
@@ -73,7 +73,7 @@ export default function About() {
 
             <motion.div
               variants={itemVariants}
-              className="bg-white p-6 rounded-lg shadow-lg hover:shadow-xl transition-shadow border-l-4 border-cyan-600"
+              className="bg-slate-50 dark:bg-slate-800 p-6 rounded-lg shadow-lg hover:shadow-xl transition-shadow border-l-4 border-cyan-600 dark:border-cyan-500"
             >
               <Cloud className="w-12 h-12 text-cyan-600 mb-4" />
               <h3 className="text-xl font-semibold text-slate-900 mb-2">
@@ -86,7 +86,7 @@ export default function About() {
 
             <motion.div
               variants={itemVariants}
-              className="bg-white p-6 rounded-lg shadow-lg hover:shadow-xl transition-shadow border-l-4 border-slate-600"
+              className="bg-slate-50 dark:bg-slate-800 p-6 rounded-lg shadow-lg hover:shadow-xl transition-shadow border-l-4 border-slate-600 dark:border-slate-500"
             >
               <Zap className="w-12 h-12 text-slate-600 mb-4" />
               <h3 className="text-xl font-semibold text-slate-900 mb-2">
